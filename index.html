@@ -5,25 +5,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kazakhstan Temir Joly</title>
-  <link rel="stylesheet" href="style.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <header>
     <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm px-4">
-      <!-- Логотип слева -->
       <a class="navbar-brand d-flex align-items-center px-4" href="#">
         <img src="img/logo.png" alt="Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
         <span class="fw-bold" style="color: #AE8900;">Kazakhstan Temir Joly</span>
       </a>
 
-      <!-- Кнопка для мобильного меню -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
         aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -31,7 +27,6 @@
     </nav>
   </header>
 
-  <!-- Контейнер для карты -->
   <div id="main-content">
     <div id="map-container">
       <div id="map"></div>
@@ -46,62 +41,54 @@
         <ul class="list-group">
           <li class="list-group-item d-flex justify-content-between align-items-center">
             Всего станций
-            <span class="badge bg-primary rounded-pill">245</span>
+            <span class="badge bg-primary rounded-pill" id="stationsCount">14</span>
           </li>
           <li class="list-group-item d-flex justify-content-between align-items-center">
             Протяженность
-            <span class="badge bg-primary rounded-pill">15,000 км</span>
+            <span class="badge bg-primary rounded-pill">18,000 км</span>
           </li>
         </ul>
-      </div>
-
-      <div class="mb-3">
-        <h6>Последние события</h6>
-        <div class="list-group">
-          <a href="#" class="list-group-item list-group-item-action">Ремонт пути на участке Астана-Караганда</a>
-          <a href="#" class="list-group-item list-group-item-action">Новый маршрут Алматы-Шымкент</a>
-        </div>
       </div>
 
       <div class="mb-3">
         <h6>Легенда</h6>
         <ul class="list-group">
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            <img src="img/station-icon.png" alt="Logo" width="20" height="20" class="d-inline-block align-text-top me-2">
+          <li class="list-group-item d-flex align-items-center">
+            <img src="img/station-icon.png" alt="Logo" width="20" height="20" class="me-2">
             <span>Станции, Вокзалы</span>
           </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            <img src="img/storage.png" alt="Logo" width="20" height="20" class="d-inline-block align-text-top me-2">
+          <li class="list-group-item d-flex align-items-center">
+            <img src="img/storage.png" alt="Logo" width="20" height="20" class="me-2">
             <span>Склады, Хранилище</span>
           </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            <img src="img/depo.png" alt="Logo" width="20" height="20" class="d-inline-block align-text-top me-2">
+          <li class="list-group-item d-flex align-items-center">
+            <img src="img/depo.png" alt="Logo" width="20" height="20" class="me-2">
             <span>Депо, Стоянки</span>
           </li>
         </ul>
       </div>
+      
+      <div class="mb-3" id="route-legend-container">
+        <h6>Маршруты</h6>
+        <div class="list-group" id="route-legend"></div>
+      </div>
     </div>
   </div>
-
 
   <footer class="bg-light text-dark pt-4 pb-3 border-top">
     <div class="container">
       <div class="row text-center">
-        <!-- Колонка 1 -->
         <div class="col-lg-4 mb-4">
-          <!-- Логотип -->
           <img src="img/logo.png" alt="Logo" width="20" height="20" class="d-inline-block align-text-top me-2">
           <span class="fw-bold" style="color: #AE8900;">Kazakhstan Temir Joly</span>
-          <!-- Соцсети -->
           <div class="mt-5">
             <a href="#" class="social-icon mx-3"><i class="fab fa-twitter fs-3"></i></a>
             <a href="#" class="social-icon mx-3"><i class="fab fa-instagram fs-3"></i></a>
             <a href="#" class="social-icon mx-3"><i class="fab fa-youtube fs-3"></i></a>
           </div>
         </div>
-        <!-- Колонка 2 -->
         <div class="col-lg-4 mb-4">
-          <span class="fw-bold d-block mb-3">Contact Us</span>
+          <span class="fw-bold d-block mb-3">Контакты</span>
           <ul class="list-unstyled">
             <li class="mb-2">
               <i class="fas fa-phone-alt me-2"></i>
@@ -117,7 +104,6 @@
             </li>
           </ul>
         </div>
-        <!-- Колонка 3 -->
         <div class="col-lg-4 mb-4">
           <div class="d-flex flex-column align-items-center">
             <span class="text-muted mt-4 mb-3">© 2025 «Kazakhstan Temir Joly»</span>
@@ -126,7 +112,7 @@
               <a href="#" class="text-decoration-none text-muted small">Условия использования</a>
             </div>
             <div class="mt-2">
-              <span class="text-muted small">All rights deserved.</span>
+              <span class="text-muted small">Все права защищены.</span>
             </div>
           </div>
         </div>
@@ -134,65 +120,73 @@
     </div>
   </footer>
 
-
-
-  <div id="stationModal" class="modal">
-    <div class="modal-content">
-      <span class="close">&times;</span>
-      <h2 id="modalTitle">Название станции</h2>
-      <p id="modalDescription">Описание станции</p>
+  <div id="stationModal" class="modal fade">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title" id="modalTitle">Название станции</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-4">
+              <img id="modalImage" src="img/station-icon.png" class="img-fluid rounded mb-3" alt="Станция">
+            </div>
+            <div class="col-md-8">
+              <p id="modalDescription" class="mb-3">Описание станции</p>
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                <span id="modalCoordinates">Координаты: 0.0000, 0.0000</span>
+              </div>
+              <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-train text-primary me-2"></i>
+                <span id="modalRoutes">Маршруты: 5</span>
+              </div>
+              <div class="d-flex align-items-center">
+                <i class="fas fa-clock text-primary me-2"></i>
+                <span id="modalStatus">Статус: Работает</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+          <button type="button" class="btn btn-primary" id="zoomToButton">Показать на карте</button>
+        </div>
+      </div>
     </div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
   <script>
-    // центр карты на Казахстан
+    // Инициализация карты
     var map = L.map('map').setView([48.0196, 66.9237], 5);
     L.tileLayer('https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=B7sZ8Ez8AGnC9Fy5q4Pa', {
       attribution: '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>',
     }).addTo(map);
 
+    // Данные станций
     const stations = {
-      astana: [51.1605, 71.4704],
-      karaganda: [49.8031, 73.1022],
-      shymkent: [42.3417, 69.5901],
-      aktobe: [50.2839, 57.1675],
-      almaty: [43.2389, 76.8897],
-      atyrau: [47.106799, 51.916874],
-      petropavl: [54.861865, 69.139635],
-      semey: [50.404976, 80.249235],
-      taraz: [42.899664, 71.392727],
-      aktau: [43.664361, 51.192697],
-      jezkazgan: [47.872635, 67.447209],
-      kokshetau: [53.285152, 69.375533],
-      taldykorgan: [45.017837, 78.382123],
-      shalkar: [47.831392, 59.619290]
+      astana: { coords: [51.1605, 71.4704], type: 'station', description: "Главный вокзал столицы Казахстана" },
+      karaganda: { coords: [49.8031, 73.1022], type: 'station', description: "Центральный вокзал Караганды" },
+      shymkent: { coords: [42.3417, 69.5901], type: 'station', description: "Южный вокзал Шымкента" },
+      aktobe: { coords: [50.2839, 57.1675], type: 'station', description: "Западный вокзал Актобе" },
+      almaty: { coords: [43.2389, 76.8897], type: 'station', description: "Станция Алматы-1" },
+      atyrau: { coords: [47.106799, 51.916874], type: 'storage', description: "Западный склад" },
+      petropavl: { coords: [54.861865, 69.139635], type: 'storage', description: "Северный склад" },
+      semey: { coords: [50.404976, 80.249235], type: 'storage', description: "Восточный склад" },
+      taraz: { coords: [42.899664, 71.392727], type: 'storage', description: "Южный склад" },
+      aktau: { coords: [43.664361, 51.192697], type: 'station', description: "Актау вокзал" },
+      jezkazgan: { coords: [47.872635, 67.447209], type: 'depo', description: "Депо Жезказгана" },
+      kokshetau: { coords: [53.285152, 69.375533], type: 'depo', description: "Депо Кокшетау" },
+      taldykorgan: { coords: [45.017837, 78.382123], type: 'depo', description: "Депо Талдыкоргана" },
+      shalkar: { coords: [47.831392, 59.619290], type: 'depo', description: "Депо Шалкара" }
     };
 
-
-    const modal = document.getElementById("stationModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalDescription = document.getElementById("modalDescription");
-    const closeBtn = document.getElementsByClassName("close")[0];
-
-    //модальное окно
-    function openModal(title, description) {
-      modalTitle.textContent = title;
-      modalDescription.textContent = description;
-      modal.style.display = "block";
-    }
-
-    // Закрытие при клике на крестик
-    closeBtn.onclick = function () {
-      modal.style.display = "none";
-    }
-
-    // Закрытие при клике вне окна
-    window.onclick = function (event) {
-      if (event.target == modal) {
-        modal.style.display = "none";
-      }
-    }
-
+    // Иконки
     const stationIcon = L.icon({
       iconUrl: 'img/station-icon.png',
       iconSize: [30, 30],
@@ -214,64 +208,39 @@
       popupAnchor: [0, -10]
     });
 
+    // Создание маркеров
+    const stationMarkers = {};
+    Object.keys(stations).forEach(key => {
+      const station = stations[key];
+      const icon = station.type === 'station' ? stationIcon : 
+                  station.type === 'depo' ? depoIcon : storageIcon;
+      
+      stationMarkers[key] = L.marker(station.coords, { icon }).addTo(map);
+    });
 
-
-
-    //Маркеры
-    const stationMarkers = {
-      astana: L.marker(stations.astana, { icon: stationIcon }).addTo(map)
-        .on('click', () => openModal("Астана", "Главный вокзал")),
-      karaganda: L.marker(stations.karaganda, { icon: stationIcon }).addTo(map)
-        .on('click', () => openModal("Караганда", "Центральный вокзал")),
-      shymkent: L.marker(stations.shymkent, { icon: stationIcon }).addTo(map)
-        .on('click', () => openModal("Шымкент", "Южный вокзал")),
-      aktobe: L.marker(stations.aktobe, { icon: stationIcon }).addTo(map)
-        .on('click', () => openModal("Актобе", "Западный вокзал")),
-      almaty: L.marker(stations.almaty, { icon: stationIcon }).addTo(map)
-        .on('click', () => openModal("Алматы", "Станция Алматы-1")),
-      atyrau: L.marker(stations.atyrau, { icon: storageIcon}).addTo(map)
-        .on('click', ()=> openModal("Атырау", "Западный склад")),
-      petropavl: L.marker(stations.petropavl, {icon: storageIcon}).addTo(map)
-        .on('click' ,()=> openModal("Петропавл","Северный склад")),
-      semey: L.marker(stations.semey, {icon: storageIcon}).addTo(map)
-        .on('click' ,()=> openModal("Семей","Восточный склад")),
-      taraz: L.marker(stations.taraz, {icon: storageIcon}).addTo(map)
-        .on('click' ,()=> openModal("Тараз","Южный склад")),
-      aktau: L.marker(stations.aktau, {icon: stationIcon}).addTo(map)
-        .on('click' ,()=> openModal("Актау","Актау вокзал")),
-      jezkazgan: L.marker(stations.jezkazgan, {icon: depoIcon}).addTo(map)
-        .on('click' ,()=> openModal("Жезказган","Депо")),
-      kokshetau: L.marker(stations.kokshetau, {icon: depoIcon}).addTo(map)
-        .on('click' ,()=> openModal("Кокшетау","Депо")),
-      taldykorgan: L.marker(stations.taldykorgan, {icon: depoIcon}).addTo(map)
-        .on('click' ,()=> openModal("Талдыкорган","Депо")),
-      shalkar: L.marker(stations.shalkar, {icon: depoIcon}).addTo(map)
-        .on('click' ,()=> openModal("Шалкар","Депо")),
-    };
-
-    // Массив маршрутов
+    // Маршруты
     const routes = [
-      { from: stations.astana, to: stations.karaganda, color: 'blue' },
-      { from: stations.karaganda, to: stations.shymkent, color: 'green' },
-      { from: stations.shymkent, to: stations.almaty, color: 'red' },
-      { from: stations.astana, to: stations.aktobe, color: 'orange' },
-      { from: stations.aktobe, to: stations.shymkent, color: 'purple' },
-      { from: stations.kokshetau, to: stations.petropavl, color: 'blue' },
-      { from: stations.astana, to: stations.kokshetau, color: 'blue' },
-      { from: stations.almaty, to: stations.taldykorgan, color: 'red' },
-      { from: stations.karaganda, to: stations.semey, color: 'blue' },
-      { from: stations.taldykorgan, to: stations.semey, color: 'red' },
-      { from: stations.shymkent, to: stations.taraz, color: 'black' },
-      { from: stations.aktobe, to: stations.atyrau, color: 'orange' },
-      { from: stations.taraz, to: stations.jezkazgan, color: 'black' },
-      { from: stations.jezkazgan, to: stations.karaganda, color: 'black' },
-      { from: stations.jezkazgan, to: stations.shalkar, color: 'green' },
-      { from: stations.shalkar, to: stations.atyrau, color: 'green' },
-      { from: stations.shalkar, to: stations.aktau, color: 'purple' },
-      { from: stations.shymkent, to: stations.shalkar, color: 'purple' },
+      { from: stations.astana.coords, to: stations.karaganda.coords, color: 'blue', name: "Астана - Караганда" },
+      { from: stations.karaganda.coords, to: stations.shymkent.coords, color: 'green', name: "Караганда - Шымкент" },
+      { from: stations.shymkent.coords, to: stations.almaty.coords, color: 'red', name: "Шымкент - Алматы" },
+      { from: stations.astana.coords, to: stations.aktobe.coords, color: 'orange', name: "Астана - Актобе" },
+      { from: stations.aktobe.coords, to: stations.shymkent.coords, color: 'purple', name: "Актобе - Шымкент" },
+      { from: stations.kokshetau.coords, to: stations.petropavl.coords, color: 'blue', name: "Кокшетау - Петропавл" },
+      { from: stations.astana.coords, to: stations.kokshetau.coords, color: 'blue', name: "Астана - Кокшетау" },
+      { from: stations.almaty.coords, to: stations.taldykorgan.coords, color: 'red', name: "Алматы - Талдыкорган" },
+      { from: stations.karaganda.coords, to: stations.semey.coords, color: 'blue', name: "Караганда - Семей" },
+      { from: stations.taldykorgan.coords, to: stations.semey.coords, color: 'red', name: "Талдыкорган - Семей" },
+      { from: stations.shymkent.coords, to: stations.taraz.coords, color: 'black', name: "Шымкент - Тараз" },
+      { from: stations.aktobe.coords, to: stations.atyrau.coords, color: 'orange', name: "Актобе - Атырау" },
+      { from: stations.taraz.coords, to: stations.jezkazgan.coords, color: 'black', name: "Тараз - Жезказган" },
+      { from: stations.jezkazgan.coords, to: stations.karaganda.coords, color: 'black', name: "Жезказган - Караганда" },
+      { from: stations.jezkazgan.coords, to: stations.shalkar.coords, color: 'green', name: "Жезказган - Шалкар" },
+      { from: stations.shalkar.coords, to: stations.atyrau.coords, color: 'green', name: "Шалкар - Атырау" },
+      { from: stations.shalkar.coords, to: stations.aktau.coords, color: 'purple', name: "Шалкар - Актау" },
+      { from: stations.shymkent.coords, to: stations.shalkar.coords, color: 'purple', name: "Шымкент - Шалкар" }
     ];
 
-    // Линии узлов
+    // Отрисовка маршрутов
     routes.forEach(route => {
       L.polyline([route.from, route.to], {
         color: route.color,
@@ -280,9 +249,107 @@
         dashArray: '5, 5'
       }).addTo(map);
     });
+
+    // Модальное окно
+    const stationModal = new bootstrap.Modal(document.getElementById('stationModal'));
+    const zoomToButton = document.getElementById('zoomToButton');
+    let currentMarker = null;
+
+    function openModal(title, description, marker, type) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDescription').textContent = description;
+
+      // Устанавливаем изображение в зависимости от типа
+      const modalImage = document.getElementById('modalImage');
+      modalImage.src = type === 'station' ? 'img/station-icon.png' :
+        type === 'depo' ? 'img/depo.png' : 'img/storage.png';
+
+      // Устанавливаем координаты
+      const coords = marker.getLatLng();
+      document.getElementById('modalCoordinates').textContent =
+        `Координаты: ${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
+
+      // Подсчитываем связанные маршруты
+      const connectedRoutes = routes.filter(r =>
+        JSON.stringify(r.from) === JSON.stringify([coords.lat, coords.lng]) ||
+        JSON.stringify(r.to) === JSON.stringify([coords.lat, coords.lng])
+      );
+      
+      document.getElementById('modalRoutes').textContent = `Маршруты: ${connectedRoutes.length}`;
+
+      // Сохраняем текущий маркер для кнопки "Показать на карте"
+      currentMarker = marker;
+
+      // Показываем модальное окно
+      stationModal.show();
+    }
+
+    // Обработчик для кнопки "Показать на карте"
+    zoomToButton.addEventListener('click', function() {
+      if (currentMarker) {
+        map.setView(currentMarker.getLatLng(), 12);
+      }
+      stationModal.hide();
+    });
+
+    // Назначение обработчиков клика для маркеров
+    Object.keys(stationMarkers).forEach(key => {
+      const station = stations[key];
+      stationMarkers[key].on('click', () => {
+        openModal(
+          key.charAt(0).toUpperCase() + key.slice(1), // Преобразуем первую букву в заглавную
+          station.description,
+          stationMarkers[key],
+          station.type
+        );
+      });
+    });
+
+    // Создание легенды маршрутов
+    function createRouteLegend() {
+      const routeLegend = document.getElementById('route-legend');
+      routeLegend.innerHTML = '';
+      
+      // Группируем маршруты по цветам
+      const colorGroups = {};
+      routes.forEach(route => {
+        if (!colorGroups[route.color]) {
+          colorGroups[route.color] = [];
+        }
+        colorGroups[route.color].push(route.name);
+      });
+      
+      // Создаем элементы легенды
+      Object.keys(colorGroups).forEach(color => {
+        const item = document.createElement('div');
+        item.className = 'list-group-item d-flex align-items-center';
+        item.style.cursor = 'pointer';
+        
+        item.innerHTML = `
+          <div style="width: 20px; height: 10px; background: ${color}; margin-right: 10px;"></div>
+          <span>${colorGroups[color].join(', ')}</span>
+        `;
+        
+        // Добавляем обработчик для подсветки маршрутов
+        item.addEventListener('click', () => {
+          const routesToHighlight = routes.filter(r => r.color === color);
+          if (routesToHighlight.length > 0) {
+            const bounds = new L.LatLngBounds(
+              routesToHighlight.flatMap(r => [r.from, r.to])
+            );
+            map.fitBounds(bounds);
+          }
+        });
+        
+        routeLegend.appendChild(item);
+      });
+    }
+
+    // Инициализация легенды маршрутов
+    createRouteLegend();
+
+    // Обновляем счетчик станций
+    document.getElementById('stationsCount').textContent = Object.keys(stations).length;
   </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>
